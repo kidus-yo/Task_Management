@@ -5,7 +5,8 @@ from .serializers import TaskSerializer
 
 class TaskCreateView(ListCreateAPIView):
     serializer_class= TaskSerializer
-    queryset= Category.objects.all()
+    def get_queryset(self):
+        return Task.objects.filter(user= self.request.user)
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
